@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_stock_barcode_commands" model="ir.actions.report">
+        <field name="name">Barcode Commands</field>
+        <field name="model">res.company</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_barcode.report_stock_barcode_commands</field>
+        <field name="report_file">stock_barcode.report_stock_barcode_commands</field>
+        <field name="print_report_name">'Barcode Commands - %s' % (object.name)</field>
+    </record>
+</odoo>

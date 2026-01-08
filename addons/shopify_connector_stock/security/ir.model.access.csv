@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_shopify_location_binding,shopify.location.binding,model_shopify_location_binding,base.group_system,1,1,1,1
+access_shopify_inventoryitem_binding,shopify.inventoryitem.binding,model_shopify_inventoryitem_binding,base.group_system,1,1,1,1
+access_shopify_location_binding_user,shopify.location.binding,model_shopify_location_binding,base.group_user,1,0,0,0
+access_shopify_inventoryitem_binding_user,shopify.inventoryitem.binding,model_shopify_inventoryitem_binding,base.group_user,1,0,0,0

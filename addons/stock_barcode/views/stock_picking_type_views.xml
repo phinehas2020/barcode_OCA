@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_type_form_stock_barcode" model="ir.ui.view">
+        <field name="name">stock.picking.type.form.stock.barcode</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="barcode_app" string="Barcode App" invisible="code not in ['incoming', 'outgoing', 'internal']">
+                    <group>
+                        <field name="barcode"/>
+                        <field name="barcode_lot_policy"/>
+                        <field name="barcode_packaging_policy" groups="stock.group_tracking_lot"/>
+                    </group>
+                    <group>
+                        <field name="barcode_source_location_required"/>
+                        <field name="barcode_dest_location_required" invisible="code != 'internal'"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

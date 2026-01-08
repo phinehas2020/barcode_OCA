@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="app_home_launcher.NavBarAppsMenu" t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'o_navbar_apps_menu')]/Dropdown" position="replace">
+            <button
+                class="o-dropdown dropdown-toggle o_app_home_toggle"
+                type="button"
+                data-hotkey="h"
+                title="Home Menu"
+                t-on-click.prevent="openAppHome"
+            >
+                <i class="oi oi-apps"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

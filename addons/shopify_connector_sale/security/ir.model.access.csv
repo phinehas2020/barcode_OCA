@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_shopify_customer_binding,shopify.customer.binding,model_shopify_customer_binding,base.group_system,1,1,1,1
+access_shopify_order_binding,shopify.order.binding,model_shopify_order_binding,base.group_system,1,1,1,1
+access_shopify_customer_binding_user,shopify.customer.binding,model_shopify_customer_binding,base.group_user,1,0,0,0
+access_shopify_order_binding_user,shopify.order.binding,model_shopify_order_binding,base.group_user,1,0,0,0

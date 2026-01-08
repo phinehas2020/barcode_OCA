@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_barcode_command_user,stock.barcode.command user,model_stock_barcode_command,stock.group_stock_user,1,0,0,0
+access_stock_barcode_command_manager,stock.barcode.command manager,model_stock_barcode_command,stock.group_stock_manager,1,1,1,1

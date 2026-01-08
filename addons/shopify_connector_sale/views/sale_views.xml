@@ -1,0 +1,19 @@
+<odoo>
+    <record id="view_sale_order_shopify" model="ir.ui.view">
+        <field name="name">sale.order.shopify.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Shopify">
+                    <group>
+                        <field name="shopify_backend_id"/>
+                        <field name="shopify_order_name"/>
+                        <field name="shopify_financial_status"/>
+                        <field name="shopify_fulfillment_status"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

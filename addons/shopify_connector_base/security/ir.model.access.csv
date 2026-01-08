@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_shopify_backend,shopify.backend,model_shopify_backend,base.group_system,1,1,1,1
+access_shopify_webhook_event,shopify.webhook.event,model_shopify_webhook_event,base.group_system,1,1,1,1
+access_shopify_integration_log,shopify.integration.log,model_shopify_integration_log,base.group_system,1,1,1,1
+access_shopify_bulk_operation,shopify.bulk.operation,model_shopify_bulk_operation,base.group_system,1,1,1,1

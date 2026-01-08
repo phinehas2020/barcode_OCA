@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="stock_barcode_command_validate" model="stock.barcode.command">
+            <field name="name">Validate</field>
+            <field name="barcode">STKCMD-VALIDATE</field>
+            <field name="action">validate</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="stock_barcode_command_cancel" model="stock.barcode.command">
+            <field name="name">Cancel</field>
+            <field name="barcode">STKCMD-CANCEL</field>
+            <field name="action">cancel</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="stock_barcode_command_put_in_pack" model="stock.barcode.command">
+            <field name="name">Put in Pack</field>
+            <field name="barcode">STKCMD-PACK</field>
+            <field name="action">put_in_pack</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="stock_barcode_command_qty" model="stock.barcode.command">
+            <field name="name">Quantity</field>
+            <field name="barcode">STKCMD-QTY</field>
+            <field name="action">qty</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="stock_barcode_command_next" model="stock.barcode.command">
+            <field name="name">Next</field>
+            <field name="barcode">STKCMD-NEXT</field>
+            <field name="action">next</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="stock_barcode_command_previous" model="stock.barcode.command">
+            <field name="name">Previous</field>
+            <field name="barcode">STKCMD-PREV</field>
+            <field name="action">previous</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="stock_barcode_command_inventory_apply" model="stock.barcode.command">
+            <field name="name">Apply Inventory</field>
+            <field name="barcode">STKCMD-INV-APPLY</field>
+            <field name="action">inventory_apply</field>
+            <field name="sequence">70</field>
+        </record>
+    </data>
+</odoo>

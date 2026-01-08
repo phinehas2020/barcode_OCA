@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="app_home_launcher.AppHome">
+        <div class="o_app_home o_home_menu o_home_menu_background">
+            <div class="o_app_home_header">
+                <h1 class="o_app_home_title"><t t-esc="title"/></h1>
+                <div class="o_app_home_search">
+                    <i class="fa fa-search o_app_home_search_icon" aria-hidden="true"/>
+                    <input
+                        type="text"
+                        class="form-control o_app_home_search_input"
+                        t-ref="searchInput"
+                        t-model="state.query"
+                        t-att-placeholder="searchPlaceholder"
+                        aria-label="Search apps"
+                    />
+                    <button
+                        t-if="state.query"
+                        class="btn btn-link o_app_home_search_clear"
+                        type="button"
+                        aria-label="Clear search"
+                        t-on-click="clearSearch"
+                    >
+                        <i class="fa fa-times" aria-hidden="true"/>
+                    </button>
+                </div>
+            </div>
+
+            <div class="o_app_home_grid" role="list">
+                <a
+                    t-foreach="filteredApps"
+                    t-as="app"
+                    t-key="app.id"
+                    class="o_app_home_tile"
+                    role="listitem"
+                    t-att-href="this.getAppHref(app)"
+                    t-att-data-menu-xmlid="app.xmlid"
+                    t-on-click.prevent="() => this.openApp(app)"
+                >
+                    <div class="o_app_home_icon">
+                        <img t-if="app.webIconData" class="o_app_icon" t-attf-src="{{app.webIconData}}" t-att-alt="app.name"/>
+                        <div
+                            t-elif="app.webIcon"
+                            class="o_app_icon o_app_home_icon_fallback"
+                            t-att-style="`background-color: ${app.webIcon.backgroundColor || '#ececec'}; color: ${app.webIcon.color || '#333'};`"
+                        >
+                            <i t-att-class="app.webIcon.iconClass || 'fa fa-cube'" aria-hidden="true"/>
+                        </div>
+                        <img t-else="" class="o_app_icon" src="/web/static/img/default_icon_app.png" t-att-alt="app.name"/>
+                    </div>
+                    <div class="o_app_home_label"><t t-esc="app.name"/></div>
+                </a>
+            </div>
+
+            <div t-if="state.query &amp;&amp; !filteredApps.length" class="o_app_home_empty">
+                <t t-esc="emptyStateText"/>
+            </div>
+        </div>
+    </t>
+</templates>

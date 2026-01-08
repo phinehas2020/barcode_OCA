@@ -1,0 +1,47 @@
+<odoo>
+    <record id="view_shopify_integration_log_tree" model="ir.ui.view">
+        <field name="name">shopify.integration.log.tree</field>
+        <field name="model">shopify.integration.log</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="create_date"/>
+                <field name="backend_id"/>
+                <field name="entity_type"/>
+                <field name="direction"/>
+                <field name="severity"/>
+                <field name="message"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shopify_integration_log_form" model="ir.ui.view">
+        <field name="name">shopify.integration.log.form</field>
+        <field name="model">shopify.integration.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="backend_id"/>
+                            <field name="entity_type"/>
+                            <field name="direction"/>
+                            <field name="severity"/>
+                            <field name="external_id"/>
+                            <field name="job_uuid"/>
+                        </group>
+                        <group>
+                            <field name="message"/>
+                            <field name="payload_snippet"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shopify_integration_log" model="ir.actions.act_window">
+        <field name="name">Shopify Integration Logs</field>
+        <field name="res_model">shopify.integration.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="stock_barcode.BarcodeApp">
+        <div class="o_stock_barcode_app" t-on-click="onFocusClick">
+            <div class="o_stock_barcode_header">
+                <div class="o_stock_barcode_title">Barcode</div>
+                <div class="o_stock_barcode_mode">
+                    <t t-esc="state.app.mode"/>
+                </div>
+                <t t-if="canScanCamera">
+                    <button class="btn btn-primary o_stock_barcode_camera" t-on-click="onCameraScanClick">
+                        Tap to scan
+                    </button>
+                </t>
+            </div>
+
+            <div class="o_stock_barcode_status" t-att-class="state.status">
+                <t t-esc="state.message"/>
+            </div>
+
+            <input
+                t-ref="barcodeInput"
+                class="o_stock_barcode_input"
+                type="text"
+                autocomplete="off"
+                inputmode="none"
+                data-enable-barcode="true"/>
+
+            <div class="o_stock_barcode_actions">
+                <button class="btn btn-secondary" t-on-click="setMode('home')">Home</button>
+                <button class="btn btn-primary" t-on-click="setMode('inventory')">Inventory Count</button>
+            </div>
+            <t t-if="state.app.mode === 'home'">
+                <div class="o_stock_barcode_section">
+                    <h3>Operation Types</h3>
+                    <div class="o_stock_barcode_cards">
+                        <t t-foreach="state.home.operation_types" t-as="ptype" t-key="ptype.id">
+                            <div class="o_stock_barcode_card" t-on-click="onSelectOperationType(ptype)">
+                                <div class="o_stock_barcode_card_title" t-esc="ptype.name"/>
+                                <div class="o_stock_barcode_card_meta">
+                                    Ready: <t t-esc="ptype.ready_count"/>
+                                </div>
+                                <div class="o_stock_barcode_card_barcode" t-if="ptype.barcode">
+                                    <t t-esc="ptype.barcode"/>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+
+            <t t-if="state.app.mode === 'picking_list'">
+                <div class="o_stock_barcode_section">
+                    <h3>Ready Transfers</h3>
+                    <div class="o_stock_barcode_list">
+                        <t t-foreach="state.pickingList" t-as="picking" t-key="picking.id">
+                            <div class="o_stock_barcode_list_item">
+                                <div class="o_stock_barcode_list_title" t-esc="picking.name"/>
+                                <div class="o_stock_barcode_list_meta">
+                                    <t t-esc="picking.partner"/>
+                                </div>
+                                <button class="btn btn-outline-primary" t-on-click="onSelectPicking(picking)">Open</button>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+            <t t-if="state.app.mode === 'picking' and state.picking">
+                <div class="o_stock_barcode_section">
+                    <h3 t-esc="state.picking.name"/>
+                    <div class="o_stock_barcode_subtitle" t-esc="state.picking.picking_type_name"/>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Qty</th>
+                                <th>Lot</th>
+                                <th>Package</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="state.picking.lines" t-as="line" t-key="line.id">
+                                <tr>
+                                    <td t-esc="line.product_name"/>
+                                    <td><t t-esc="line.quantity"/> <t t-esc="line.uom"/></td>
+                                    <td t-esc="line.lot_name"/>
+                                    <td t-esc="line.package_name"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+
+            <t t-if="state.app.mode === 'inventory'">
+                <div class="o_stock_barcode_section">
+                    <h3>Inventory Count</h3>
+                    <t t-if="state.inventory">
+                        <div class="o_stock_barcode_subtitle">
+                            Location: <t t-esc="state.inventory.location_name"/>
+                        </div>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th t-if="state.home.settings.show_expected_qty">Expected</th>
+                                    <th>Counted</th>
+                                    <th>Lot</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.inventory.lines" t-as="line" t-key="line.id">
+                                    <tr>
+                                        <td t-esc="line.product_name"/>
+                                        <td t-if="state.home.settings.show_expected_qty"><t t-esc="line.expected_qty"/></td>
+                                        <td><t t-esc="line.counted_qty"/> <t t-esc="line.uom"/></td>
+                                        <td t-esc="line.lot_name"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </t>
+                    <t t-else="">
+                        <div class="text-muted">Scan a location to start counting.</div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

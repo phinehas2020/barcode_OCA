@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="stock_barcode_demo_product_1" model="product.product">
+            <field name="name">Barcode Demo Product A</field>
+            <field name="type">product</field>
+            <field name="barcode">BCODE-DEMO-A</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="stock_barcode_demo_product_2" model="product.product">
+            <field name="name">Barcode Demo Product B</field>
+            <field name="type">product</field>
+            <field name="barcode">BCODE-DEMO-B</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+        </record>
+        <record id="stock_barcode_demo_location_a" model="stock.location">
+            <field name="name">Barcode Bin A</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="usage">internal</field>
+            <field name="barcode">LOC-A</field>
+        </record>
+        <record id="stock_barcode_demo_location_b" model="stock.location">
+            <field name="name">Barcode Bin B</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="usage">internal</field>
+            <field name="barcode">LOC-B</field>
+        </record>
+        <record id="stock.picking_type_in" model="stock.picking.type">
+            <field name="barcode">OP-IN</field>
+        </record>
+        <record id="stock.picking_type_out" model="stock.picking.type">
+            <field name="barcode">OP-OUT</field>
+        </record>
+        <record id="stock.picking_type_internal" model="stock.picking.type">
+            <field name="barcode">OP-INT</field>
+        </record>
+    </data>
+</odoo>

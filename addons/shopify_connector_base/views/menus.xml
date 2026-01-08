@@ -1,0 +1,31 @@
+<odoo>
+    <menuitem id="menu_shopify_root" name="Shopify Connector" sequence="60"/>
+    <menuitem
+        id="menu_shopify_backend"
+        name="Backends"
+        parent="menu_shopify_root"
+        action="action_shopify_backend"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_shopify_webhook_event"
+        name="Webhook Events"
+        parent="menu_shopify_root"
+        action="action_shopify_webhook_event"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_shopify_bulk_operation"
+        name="Bulk Operations"
+        parent="menu_shopify_root"
+        action="action_shopify_bulk_operation"
+        sequence="25"
+    />
+    <menuitem
+        id="menu_shopify_integration_log"
+        name="Integration Logs"
+        parent="menu_shopify_root"
+        action="action_shopify_integration_log"
+        sequence="30"
+    />
+</odoo>

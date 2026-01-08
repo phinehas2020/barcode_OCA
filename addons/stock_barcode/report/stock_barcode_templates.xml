@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_stock_barcode_commands">
+        <t t-call="web.external_layout">
+            <t t-set="company" t-value="docs[0]"/>
+            <div class="page">
+                <h2>Barcode Commands</h2>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>Barcode</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="env['stock.barcode.command'].search([('active', '=', True)], order='sequence')" t-as="cmd">
+                            <tr>
+                                <td><span t-out="cmd.name"/></td>
+                                <td>
+                                    <span t-out="cmd.barcode" t-options="{'widget': 'barcode', 'symbology': 'auto', 'width': 400, 'height': 80}"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+                <h2>Operation Types</h2>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Operation Type</th>
+                            <th>Barcode</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="env['stock.picking.type'].search([('code', 'in', ['incoming', 'outgoing', 'internal'])], order='sequence')" t-as="ptype">
+                            <tr>
+                                <td><span t-out="ptype.display_name"/></td>
+                                <td>
+                                    <t t-if="ptype.barcode">
+                                        <span t-out="ptype.barcode" t-options="{'widget': 'barcode', 'symbology': 'auto', 'width': 400, 'height': 80}"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="text-muted">No barcode</span>
+                                    </t>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

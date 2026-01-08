@@ -1,0 +1,59 @@
+<odoo>
+    <record id="view_shopify_webhook_event_tree" model="ir.ui.view">
+        <field name="name">shopify.webhook.event.tree</field>
+        <field name="model">shopify.webhook.event</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="backend_id"/>
+                <field name="topic"/>
+                <field name="event_id"/>
+                <field name="triggered_at"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shopify_webhook_event_form" model="ir.ui.view">
+        <field name="name">shopify.webhook.event.form</field>
+        <field name="model">shopify.webhook.event</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_reprocess"
+                        string="Reprocess"
+                        type="object"
+                        class="oe_highlight"
+                    />
+                    <field name="status" widget="statusbar" statusbar_visible="received,processing,processed,failed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="backend_id"/>
+                            <field name="topic"/>
+                            <field name="event_id"/>
+                            <field name="webhook_id"/>
+                            <field name="triggered_at"/>
+                        </group>
+                        <group>
+                            <field name="processed_job_uuid" readonly="1"/>
+                            <field name="error_message" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="raw_headers" widget="json"/>
+                        <field name="raw_body" widget="json"/>
+                        <field name="raw_body_text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shopify_webhook_event" model="ir.actions.act_window">
+        <field name="name">Shopify Webhook Events</field>
+        <field name="res_model">shopify.webhook.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
