@@ -17,3 +17,7 @@ This module pulls Shopify inventory data, sends restock alerts, and can generate
 - Go to Shopify Restock > Retail Inventory.
 - Pick the retail location (recommended) and click Generate CSV.
 - The report includes only items with stock on hand at that location.
+
+## License
+
+The original Shopify Restock Alerts add-on in this directory is licensed under [MITNC-1.0](LICENSE). Odoo and other add-ons retain their existing license terms.

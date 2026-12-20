@@ -5,7 +5,7 @@
     "version": "18.0.1.0.5",
     "category": "Inventory/Integration",
     "author": "Custom",
-    "license": "LGPL-3",
+    "license": "Other proprietary",
     "website": "https://example.com",
     "images": ["static/description/icon.svg"],
     "depends": ["base", "mail", "web", "hr", "stock"],
